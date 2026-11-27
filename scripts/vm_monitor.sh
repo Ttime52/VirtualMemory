@@ -283,7 +283,7 @@ printf 'Capturing a kernel-log boundary and starting the snapshot for PID %s...\
 # --follow-new starts at the current end of the kernel log. Confirm the reader
 # has opened the kernel log and can receive a unique marker before insmod; a
 # fixed startup sleep alone cannot establish that boundary. Never clear logs.
-dmesg --follow-new --raw --notime >"$kernel_log" 2>"$dmesg_error" &
+dmesg --follow-new --raw >"$kernel_log" 2>"$dmesg_error" &
 log_reader_pid=$!
 if ! wait_for_log_reader; then
     stop_log_reader
